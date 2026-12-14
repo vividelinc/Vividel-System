@@ -10,6 +10,7 @@ import {
   mainCategories,
   photosIn,
   photosInCategory,
+  photoSrcSet,
   portfolioSubcategories,
   slugify,
   type PortfolioCategory
@@ -77,7 +78,10 @@ export default function PortfolioPage() {
                   {cover && (
                     <img
                       src={cover.thumbImage}
+                      srcSet={photoSrcSet(cover, { full: true })}
+                      sizes="(min-width: 1280px) 1216px, 100vw"
                       alt=""
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-80"
                     />
                   )}
@@ -126,9 +130,12 @@ export default function PortfolioPage() {
                                 <span className="relative block aspect-[4/3] overflow-hidden rounded-xl rounded-tl-none bg-ocean">
                                   {subCover && (
                                     <img
-                                      src={subCover.thumbImage}
+                                      src={subCover.smallImage}
+                                      srcSet={photoSrcSet(subCover)}
+                                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                                       alt=""
                                       loading="lazy"
+                                      decoding="async"
                                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                                     />
                                   )}

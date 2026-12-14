@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import type { PortfolioItem } from '../../data/portfolio';
+import { photoSrcSet, type PortfolioItem } from '../../data/portfolio';
 
 interface PortfolioGalleryProps {
   items: PortfolioItem[];
@@ -32,8 +32,13 @@ export function PortfolioGallery({ items, onSelect }: PortfolioGalleryProps) {
           >
             <img
               src={item.thumbImage}
+              srcSet={photoSrcSet(item)}
+              sizes="(min-width: 1536px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              width={item.width}
+              height={item.height}
               alt={item.alt}
-              loading={index < 6 ? 'eager' : 'lazy'}
+              loading={index < 4 ? 'eager' : 'lazy'}
+              decoding="async"
               className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <figcaption className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">

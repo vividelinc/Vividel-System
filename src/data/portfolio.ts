@@ -1,4 +1,5 @@
 import { libraryPhotos } from './portfolioLibrary.generated';
+import { imageDimensions } from './portfolioImages.generated';
 
 // Each main category has its own sub-categories. The portfolio page lists
 // the main categories; opening one shows its sub-category "folders", and
@@ -17,11 +18,49 @@ export type PortfolioItem = {
   title: string;
   category: PortfolioCategory;
   subcategory: PortfolioSubcategory;
+  /** 1600px WebP: lightbox and page heroes. */
   image: string;
+  /** 800px WebP. */
   thumbImage: string;
+  /** 480px WebP. */
+  smallImage: string;
+  /** Pixel size of `image`; lets the page reserve space before it loads. */
+  width: number;
+  height: number;
   alt: string;
   description: string;
 };
+
+type RawPortfolioItem = Omit<PortfolioItem, 'smallImage' | 'width' | 'height'>;
+
+/**
+ * Photos are stored as WebP in three sizes next to each other:
+ * X.webp (1600px), X-thumb.webp (800px), X-sm.webp (480px).
+ * Data refers to them by the original X.jpg name; this maps to the WebP set.
+ */
+export const withImageVariants = (item: RawPortfolioItem): PortfolioItem => {
+  const base = item.image.replace(/\.(jpe?g|webp)$/, '');
+  const [width, height] = imageDimensions[base] ?? [1600, 1067];
+  return {
+    ...item,
+    image: `${base}.webp`,
+    thumbImage: `${base}-thumb.webp`,
+    smallImage: `${base}-sm.webp`,
+    width,
+    height
+  };
+};
+
+/**
+ * `srcSet` for any portfolio photo: the browser picks the size it needs.
+ * Tiles (galleries, cards, folder covers) stop at 800px so dense phone
+ * screens don't download the 1600px version for a small tile; heroes and
+ * banners pass `{ full: true }`.
+ */
+export const photoSrcSet = (
+  p: Pick<PortfolioItem, 'smallImage' | 'thumbImage' | 'image'>,
+  { full = false }: { full?: boolean } = {}
+) => `${p.smallImage} 480w, ${p.thumbImage} 800w` + (full ? `, ${p.image} 1600w` : '');
 
 /** A photo imported from assets/Portfolio (see portfolioLibrary.generated.ts). */
 export type LibraryPhoto = {
@@ -47,7 +86,7 @@ const corporate = (id: string) => `/portfolio/corporate-events/${id}`;
 const nightlife = (id: string) => `/portfolio/nightlife-dinners/${id}`;
 const brand = (id: string) => `/portfolio/brand-product/${id}`;
 
-export const portfolioItems: PortfolioItem[] = [
+const rawPortfolioItems: RawPortfolioItem[] = [
   {
     id: 'keynote-address',
     title: 'Keynote Address',
@@ -260,6 +299,8 @@ export const portfolioItems: PortfolioItem[] = [
   }
 ];
 
+export const portfolioItems: PortfolioItem[] = rawPortfolioItems.map(withImageVariants);
+
 export const featuredPortfolioItems = [
   portfolioItems.find((i) => i.id === 'keynote-address')!,
   portfolioItems.find((i) => i.id === 'burger-studio')!,
@@ -282,7 +323,7 @@ export const categoryBlurbs: Record<PortfolioCategory, string> = {
 
 const fromLibrary = (p: LibraryPhoto): PortfolioItem => {
   const label = p.project ? `${p.project} · ${p.subcategory}` : p.subcategory;
-  return {
+  return withImageVariants({
     id: p.id,
     title: p.project ?? p.subcategory,
     category: p.category,
@@ -291,7 +332,7 @@ const fromLibrary = (p: LibraryPhoto): PortfolioItem => {
     thumbImage: p.thumbImage,
     alt: `${label} photography by Vividel`,
     description: ''
-  };
+  });
 };
 
 /** Every portfolio photo: the hand-picked set first, then the imported library. */

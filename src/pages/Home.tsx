@@ -6,28 +6,21 @@ import { PortfolioGrid } from '../components/gallery/PortfolioGrid';
 import { Lightbox } from '../components/gallery/Lightbox';
 import { HeroSlideshow, type HeroSlide } from '../components/gallery/HeroSlideshow';
 import { BookingOptions } from '../components/BookingOptions';
-import { featuredPortfolioItems, portfolioItems, type PortfolioItem } from '../data/portfolio';
+import { featuredPortfolioItems, photoSrcSet, portfolioItems, type PortfolioItem } from '../data/portfolio';
 import { BOOKING_PATH, DISCOVERY_CALL_URL, services, testimonials, trustedClients } from '../data/siteContent';
 import { setPageMeta } from '../lib/pageMeta';
 
 // One photo from each portfolio category.
-const heroSlides: HeroSlide[] = [
-  {
-    src: '/portfolio/corporate-events/keynote-address.jpg',
-    alt: 'Speaker addressing the room during a corporate summit',
-    label: 'Corporate Events'
-  },
-  {
-    src: '/portfolio/brand-product/burger-studio.jpg',
-    alt: "Studio product shot for a restaurant brand's signature burger",
-    label: 'Brand & Product Photography'
-  },
-  {
-    src: '/portfolio/nightlife-dinners/champagne-service.jpg',
-    alt: 'Champagne service at a private venue opening',
-    label: 'Night Life, Parties & Dinners'
-  }
-];
+const heroSlideIds = [
+  ['keynote-address', 'Corporate Events'],
+  ['burger-studio', 'Brand & Product Photography'],
+  ['champagne-service', 'Night Life, Parties & Dinners']
+] as const;
+
+const heroSlides: HeroSlide[] = heroSlideIds.map(([id, label]) => {
+  const item = portfolioItems.find((i) => i.id === id)!;
+  return { src: item.image, srcSet: photoSrcSet(item, { full: true }), alt: item.alt, label };
+});
 
 export default function Home() {
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);

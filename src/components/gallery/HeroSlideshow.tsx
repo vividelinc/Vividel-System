@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export type HeroSlide = {
   src: string;
+  /** Optional responsive sources, e.g. "a-sm.webp 480w, a-thumb.webp 800w, a.webp 1600w". */
+  srcSet?: string;
   alt: string;
   /** Short label shown on the slide, e.g. the portfolio category. */
   label: string;
@@ -34,6 +36,16 @@ export function HeroSlideshow({ slides, interval = 5000, className = '' }: HeroS
     return () => window.clearTimeout(t);
   }, [index, paused, reduce, interval, go, slides.length]);
 
+  // Fetch the next slide ahead of time so it's ready when the slide changes.
+  useEffect(() => {
+    const next = slides[(index + 1) % slides.length];
+    if (!next) return;
+    const img = new Image();
+    img.sizes = '(min-width: 1024px) 50vw, 100vw';
+    if (next.srcSet) img.srcset = next.srcSet;
+    img.src = next.src;
+  }, [index, slides]);
+
   const slide = slides[index];
   const arrowCls =
     'absolute top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-navy shadow-elevation-3 transition hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
@@ -53,7 +65,10 @@ export function HeroSlideshow({ slides, interval = 5000, className = '' }: HeroS
         <motion.img
           key={slide.src}
           src={slide.src}
+          srcSet={slide.srcSet}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           alt={slide.alt}
+          fetchPriority={index === 0 ? 'high' : 'auto'}
           className="absolute inset-0 h-full w-full object-cover"
           initial={reduce ? false : { opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}

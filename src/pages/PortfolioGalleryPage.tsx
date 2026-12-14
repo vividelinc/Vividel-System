@@ -10,6 +10,7 @@ import {
   findCategoryBySlug,
   findSubcategoryBySlug,
   photosIn,
+  photoSrcSet,
   portfolioSubcategories,
   slugify,
   type PortfolioItem
@@ -41,7 +42,16 @@ export default function PortfolioGalleryPage() {
 
       {/* Image hero */}
       <section className="relative flex min-h-[60vh] items-end overflow-hidden">
-        {cover && <img src={cover.image} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+        {cover && (
+          <img
+            src={cover.image}
+            srcSet={photoSrcSet(cover, { full: true })}
+            sizes="100vw"
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/55 to-navy/10" />
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-12 pt-32 sm:px-6 lg:px-8">
           <Link

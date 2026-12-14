@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import type { PortfolioItem } from '../../data/portfolio';
+import { photoSrcSet, type PortfolioItem } from '../../data/portfolio';
 
 interface PortfolioGridProps {
   items: PortfolioItem[];
@@ -34,8 +34,13 @@ export function PortfolioGrid({ items, featured = false, onSelect }: PortfolioGr
             <div className="relative overflow-hidden rounded-[1.5rem] bg-surface-2 shadow-elevation-2">
               <img
                 src={item.thumbImage}
+                srcSet={photoSrcSet(item)}
+                sizes={featured ? '(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw' : '(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw'}
+                width={item.width}
+                height={item.height}
                 alt={item.alt}
                 loading="lazy"
+                decoding="async"
                 className="h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
