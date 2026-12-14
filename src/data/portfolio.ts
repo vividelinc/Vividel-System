@@ -1,11 +1,39 @@
+import { libraryPhotos } from './portfolioLibrary.generated';
+
+// Each main category has its own sub-categories. The portfolio page lists
+// the main categories; opening one shows its sub-category "folders", and
+// each sub-category has its own gallery page.
+export const portfolioSubcategories = {
+  'Corporate Events': ['Conferences & Summits', 'Briefings & Meetings'],
+  'Brand & Product Photography': ['Food Photography', 'Drinks & Cocktails', 'Hospitality & Buffets', 'Real Estate'],
+  'Night Life, Parties & Dinners': ['Venue Openings', 'Parties & Nights Out', 'Dinners']
+} as const;
+
+export type PortfolioCategory = keyof typeof portfolioSubcategories;
+export type PortfolioSubcategory = (typeof portfolioSubcategories)[PortfolioCategory][number];
+
 export type PortfolioItem = {
   id: string;
   title: string;
-  category: 'Corporate Events' | 'Brand & Product Photography' | 'Night Life, Parties & Dinners';
+  category: PortfolioCategory;
+  subcategory: PortfolioSubcategory;
   image: string;
   thumbImage: string;
   alt: string;
   description: string;
+};
+
+/** A photo imported from assets/Portfolio (see portfolioLibrary.generated.ts). */
+export type LibraryPhoto = {
+  id: string;
+  category: PortfolioCategory;
+  subcategory: PortfolioSubcategory;
+  /** Client or shoot name when the source folder/file names it. */
+  project: string | null;
+  image: string;
+  thumbImage: string;
+  width: number;
+  height: number;
 };
 
 export const portfolioCategories = [
@@ -24,6 +52,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'keynote-address',
     title: 'Keynote Address',
     category: 'Corporate Events',
+    subcategory: 'Conferences & Summits',
     image: corporate('keynote-address.jpg'),
     thumbImage: corporate('keynote-address-thumb.jpg'),
     alt: 'Speaker addressing the room during a corporate summit',
@@ -33,6 +62,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'panel-discussion',
     title: 'Panel Discussion',
     category: 'Corporate Events',
+    subcategory: 'Conferences & Summits',
     image: corporate('panel-discussion.jpg'),
     thumbImage: corporate('panel-discussion-thumb.jpg'),
     alt: 'Panelist speaking during a corporate discussion session',
@@ -42,6 +72,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'breakout-session',
     title: 'Breakout Session',
     category: 'Corporate Events',
+    subcategory: 'Conferences & Summits',
     image: corporate('breakout-session.jpg'),
     thumbImage: corporate('breakout-session-thumb.jpg'),
     alt: 'Attendees following a breakout session presentation',
@@ -51,6 +82,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'session-lead',
     title: 'Session Lead',
     category: 'Corporate Events',
+    subcategory: 'Conferences & Summits',
     image: corporate('session-lead.jpg'),
     thumbImage: corporate('session-lead-thumb.jpg'),
     alt: 'Session lead presenting to the room',
@@ -60,6 +92,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'site-briefing',
     title: 'Site Briefing',
     category: 'Corporate Events',
+    subcategory: 'Briefings & Meetings',
     image: corporate('site-briefing.jpg'),
     thumbImage: corporate('site-briefing-thumb.jpg'),
     alt: 'Project briefing with site plans on screen',
@@ -69,6 +102,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'roundtable',
     title: 'Roundtable',
     category: 'Corporate Events',
+    subcategory: 'Briefings & Meetings',
     image: corporate('roundtable.jpg'),
     thumbImage: corporate('roundtable-thumb.jpg'),
     alt: 'Roundtable discussion between attendees',
@@ -78,6 +112,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'delegates-portrait',
     title: 'Delegates',
     category: 'Corporate Events',
+    subcategory: 'Conferences & Summits',
     image: corporate('delegates-portrait.jpg'),
     thumbImage: corporate('delegates-portrait-thumb.jpg'),
     alt: 'Delegates sharing a moment between sessions',
@@ -87,6 +122,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'burger-studio',
     title: 'Studio Product Shot',
     category: 'Brand & Product Photography',
+    subcategory: 'Food Photography',
     image: brand('burger-studio.jpg'),
     thumbImage: brand('burger-studio-thumb.jpg'),
     alt: "Studio product shot for a restaurant brand's signature burger",
@@ -96,6 +132,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'plating-action',
     title: 'Plating & Styling',
     category: 'Brand & Product Photography',
+    subcategory: 'Food Photography',
     image: brand('plating-action.jpg'),
     thumbImage: brand('plating-action-thumb.jpg'),
     alt: 'Behind-the-scenes plating and styling for a product shoot',
@@ -105,6 +142,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'pizza-overhead',
     title: 'Overhead Product Shot',
     category: 'Brand & Product Photography',
+    subcategory: 'Food Photography',
     image: brand('pizza-overhead.jpg'),
     thumbImage: brand('pizza-overhead-thumb.jpg'),
     alt: 'Overhead product photography of a signature pizza',
@@ -114,6 +152,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'jollof-plated',
     title: 'Signature Plate',
     category: 'Brand & Product Photography',
+    subcategory: 'Food Photography',
     image: brand('jollof-plated.jpg'),
     thumbImage: brand('jollof-plated-thumb.jpg'),
     alt: "Studio food photography for a restaurant's signature plate",
@@ -123,6 +162,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'burger-spread',
     title: 'Brand Campaign Spread',
     category: 'Brand & Product Photography',
+    subcategory: 'Food Photography',
     image: brand('burger-spread.jpg'),
     thumbImage: brand('burger-spread-thumb.jpg'),
     alt: 'Full product spread styled for a restaurant brand campaign',
@@ -132,6 +172,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'interior-bedroom',
     title: 'Interior Photography',
     category: 'Brand & Product Photography',
+    subcategory: 'Real Estate',
     image: brand('interior-bedroom.jpg'),
     thumbImage: brand('interior-bedroom-thumb.jpg'),
     alt: 'Interior photography for a property listing',
@@ -141,6 +182,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'property-exterior',
     title: 'Property Exterior',
     category: 'Brand & Product Photography',
+    subcategory: 'Real Estate',
     image: brand('property-exterior.jpg'),
     thumbImage: brand('property-exterior-thumb.jpg'),
     alt: 'Exterior property photography for a real estate listing',
@@ -150,6 +192,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'champagne-service',
     title: 'Champagne Service',
     category: 'Night Life, Parties & Dinners',
+    subcategory: 'Venue Openings',
     image: nightlife('champagne-service.jpg'),
     thumbImage: nightlife('champagne-service-thumb.jpg'),
     alt: 'Champagne service at a private venue opening',
@@ -159,6 +202,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'guests-mingling',
     title: 'Guests Mingling',
     category: 'Night Life, Parties & Dinners',
+    subcategory: 'Venue Openings',
     image: nightlife('guests-mingling.jpg'),
     thumbImage: nightlife('guests-mingling-thumb.jpg'),
     alt: 'Guests mingling at a nightlife venue opening',
@@ -168,6 +212,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'guests-portrait',
     title: 'Night Out',
     category: 'Night Life, Parties & Dinners',
+    subcategory: 'Parties & Nights Out',
     image: nightlife('guests-portrait.jpg'),
     thumbImage: nightlife('guests-portrait-thumb.jpg'),
     alt: 'Guests dressed up for a night out',
@@ -177,6 +222,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'dinner-moment',
     title: 'Dinner Moment',
     category: 'Night Life, Parties & Dinners',
+    subcategory: 'Dinners',
     image: nightlife('dinner-moment.jpg'),
     thumbImage: nightlife('dinner-moment-thumb.jpg'),
     alt: 'A candid moment over dinner and drinks',
@@ -186,6 +232,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'venue-ambience',
     title: 'Venue Ambience',
     category: 'Night Life, Parties & Dinners',
+    subcategory: 'Parties & Nights Out',
     image: nightlife('venue-ambience.jpg'),
     thumbImage: nightlife('venue-ambience-thumb.jpg'),
     alt: 'Ambience inside the venue after hours',
@@ -195,6 +242,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'kitchen-action',
     title: 'Kitchen Action',
     category: 'Night Life, Parties & Dinners',
+    subcategory: 'Dinners',
     image: nightlife('kitchen-action.jpg'),
     thumbImage: nightlife('kitchen-action-thumb.jpg'),
     alt: 'Behind-the-scenes plating in the kitchen',
@@ -204,6 +252,7 @@ export const portfolioItems: PortfolioItem[] = [
     id: 'grill-service',
     title: 'Grill Service',
     category: 'Night Life, Parties & Dinners',
+    subcategory: 'Dinners',
     image: nightlife('grill-service.jpg'),
     thumbImage: nightlife('grill-service-thumb.jpg'),
     alt: 'Skewers on the grill during dinner service',
@@ -217,3 +266,62 @@ export const featuredPortfolioItems = [
   portfolioItems.find((i) => i.id === 'champagne-service')!,
   portfolioItems.find((i) => i.id === 'breakout-session')!
 ];
+
+// ---------------------------------------------------------------------------
+// Category / gallery helpers for the portfolio pages
+
+export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export const mainCategories = Object.keys(portfolioSubcategories) as PortfolioCategory[];
+
+export const categoryBlurbs: Record<PortfolioCategory, string> = {
+  'Corporate Events': 'Conferences, summits, workshops and the people who make them happen.',
+  'Brand & Product Photography': 'Food, drinks, hospitality and property, shot to sell.',
+  'Night Life, Parties & Dinners': 'Openings, parties and dinners, captured as they happen.'
+};
+
+const fromLibrary = (p: LibraryPhoto): PortfolioItem => {
+  const label = p.project ? `${p.project} · ${p.subcategory}` : p.subcategory;
+  return {
+    id: p.id,
+    title: p.project ?? p.subcategory,
+    category: p.category,
+    subcategory: p.subcategory,
+    image: p.image,
+    thumbImage: p.thumbImage,
+    alt: `${label} photography by Vividel`,
+    description: ''
+  };
+};
+
+/** Every portfolio photo: the hand-picked set first, then the imported library. */
+export const allPortfolioPhotos: PortfolioItem[] = [...portfolioItems, ...libraryPhotos.map(fromLibrary)];
+
+export const photosIn = (subcategory: string) => allPortfolioPhotos.filter((p) => p.subcategory === subcategory);
+export const photosInCategory = (category: string) => allPortfolioPhotos.filter((p) => p.category === category);
+
+// Cover photo for each folder and category (falls back to the first photo).
+const coverIds: Partial<Record<string, string>> = {
+  'Corporate Events': 'keynote-address',
+  'Brand & Product Photography': 'burger-studio',
+  'Night Life, Parties & Dinners': 'champagne-service',
+  'Conferences & Summits': 'keynote-address',
+  'Briefings & Meetings': 'site-briefing',
+  'Food Photography': 'burger-studio',
+  'Drinks & Cocktails': 'food-and-cocktail-lkc-143',
+  'Hospitality & Buffets': 'food-and-cocktail-lkc-198',
+  'Real Estate': 'highlights-clinton1-1',
+  'Venue Openings': 'champagne-service',
+  'Parties & Nights Out': 'guests-portrait',
+  Dinners: 'dinner-moment'
+};
+
+export const coverFor = (name: string): PortfolioItem | undefined => {
+  const pool = (portfolioSubcategories as Record<string, readonly string[]>)[name] ? photosInCategory(name) : photosIn(name);
+  return pool.find((p) => p.id === coverIds[name]) ?? pool[0];
+};
+
+export const findCategoryBySlug = (slug: string) => mainCategories.find((c) => slugify(c) === slug);
+
+export const findSubcategoryBySlug = (category: PortfolioCategory, slug: string) =>
+  portfolioSubcategories[category].find((s) => slugify(s) === slug);

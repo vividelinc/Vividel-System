@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatGHS } from '../../lib/currency';
 import { Header } from '../../components/dashboard/Header';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -131,7 +132,7 @@ export const Services: React.FC = () => {
                 <div className="text-right shrink-0">
                   <span className="text-[10px] uppercase text-on-surface-variant/60 block">Starting At</span>
                   <span className="text-xl font-bold text-primary font-serif">
-                    ${service.startingPrice?.toLocaleString()}
+                    {formatGHS(service.startingPrice)}
                   </span>
                 </div>
               </div>
@@ -200,7 +201,7 @@ export const Services: React.FC = () => {
           </div>
 
           <Input
-            label="Starting Price ($ USD)"
+            label="Starting Price (GHS)"
             type="number"
             required
             value={startingPrice}

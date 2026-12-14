@@ -35,6 +35,8 @@ export interface NewBookingPayload {
   backupDate?: string;
   location?: string;
   specialRequirements?: string;
+  /** Client's stated budget in GHS. */
+  budget?: number;
   totalPrice: number;
   depositAmount: number;
   depositDeadline?: string;

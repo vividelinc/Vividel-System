@@ -24,6 +24,7 @@ export default async function handler(req, res) {
       backupDate,
       location,
       specialRequirements,
+      budget,
       totalPrice,
       depositAmount,
       depositDeadline,
@@ -48,7 +49,12 @@ export default async function handler(req, res) {
         phone,
         source: 'referral',
         status: 'new',
-        callNotes: specialRequirements ? `Online Booking Form Submission: ${specialRequirements}` : '',
+        callNotes: [
+          budget ? `Budget: GHS ${Number(budget).toLocaleString()}` : '',
+          specialRequirements ? `Online Booking Form Submission: ${specialRequirements}` : ''
+        ]
+          .filter(Boolean)
+          .join('\n'),
         createdAt: now
       });
       resolvedLeadId = leadRef.id;
@@ -71,6 +77,7 @@ export default async function handler(req, res) {
       backupDate: backupDate || '',
       location: location || '',
       specialRequirements: specialRequirements || '',
+      budget: Number(budget) || 0,
       totalPrice: Number(totalPrice) || 0,
       depositAmount: Number(depositAmount) || 0,
       depositDeadline: depositDeadline || '',
@@ -85,7 +92,8 @@ export default async function handler(req, res) {
     await sendEmail({
       to: OWNER_EMAIL,
       subject: `New booking request from ${fullName}`,
-      html: `<p>New booking request from <strong>${fullName}</strong> for <strong>${service}</strong> on <strong>${shootDate}</strong>.</p>`
+      html: `<p>New booking request from <strong>${fullName}</strong> for <strong>${service}</strong> on <strong>${shootDate}</strong>.</p>` +
+        (budget ? `<p>Client budget: <strong>GHS ${Number(budget).toLocaleString()}</strong></p>` : '')
     });
 
     await sendEmail({

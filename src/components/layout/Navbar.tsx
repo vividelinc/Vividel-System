@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { DISCOVERY_CALL_URL } from '../../data/siteContent';
+import { BOOKING_PATH, DISCOVERY_CALL_URL } from '../../data/siteContent';
 import logo from '../../assets/vividel-logo.png';
 
 const navItems = [
@@ -22,7 +22,7 @@ export function Navbar() {
           <img src={logo} alt="Vividel Inc. logo" className="h-9 w-auto" />
           <div className="hidden sm:block">
             <p className="text-sm font-semibold tracking-[0.16em] text-primary">VIVIDEL</p>
-            <p className="text-[10px] uppercase tracking-[0.28em] text-on-surface-variant">Commercial Photography</p>
+            <p className="text-[10px] uppercase tracking-[0.28em] text-on-surface-variant">Events &amp; Commercial Photography</p>
           </div>
         </Link>
 
@@ -47,10 +47,16 @@ export function Navbar() {
             href={DISCOVERY_CALL_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-elevation-2 transition hover:-translate-y-0.5 hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-1"
+            className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-primary/70 px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-1"
           >
-            Book a Discovery Call
+            Discovery Call
           </a>
+          <Link
+            to={BOOKING_PATH}
+            className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground shadow-elevation-2 transition hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-1"
+          >
+            Book Now
+          </Link>
         </div>
 
         <button
@@ -80,12 +86,19 @@ export function Navbar() {
                 {item.label}
               </NavLink>
             ))}
+            <Link
+              to={BOOKING_PATH}
+              onClick={() => setIsOpen(false)}
+              className="mt-2 inline-flex items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground shadow-elevation-2"
+            >
+              Book Now
+            </Link>
             <a
               href={DISCOVERY_CALL_URL}
               target="_blank"
               rel="noreferrer"
               onClick={() => setIsOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-elevation-2"
+              className="inline-flex items-center justify-center rounded-full border border-primary/70 px-5 py-3 text-sm font-semibold text-primary"
             >
               Book a Discovery Call
             </a>

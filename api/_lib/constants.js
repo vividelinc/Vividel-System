@@ -13,7 +13,7 @@ export const STATUS_LABELS = {
 
 export function depositInstructionsHtml({ clientName, service, shootDate, depositAmount, depositDeadline, settings }) {
   return (
-    `<p>Hi ${clientName}, your deposit of $${depositAmount} for ${service}` +
+    `<p>Hi ${clientName}, your deposit of GHS ${depositAmount} for ${service}` +
     `${depositDeadline ? ` is due by ${depositDeadline}` : ' is now due'}.</p>` +
     `<p>Mobile Money: ${settings.momoNumber || ''} (${settings.momoName || ''})<br/>` +
     `Bank Transfer: ${settings.bankName || ''} — Acc #${settings.accountNumber || ''}</p>`

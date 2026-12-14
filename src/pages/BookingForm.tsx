@@ -7,6 +7,7 @@ import { subscribeToActiveServices } from '../firebase/firestore';
 import { triggerOnNewBooking } from '../services/cloudFunctions';
 import { Button } from '../components/ui/Button';
 import { CheckCircle2, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import vividelLogo from '../assets/vividel-logo.png';
 
 export const BookingForm: React.FC = () => {
@@ -23,6 +24,7 @@ export const BookingForm: React.FC = () => {
     shootDate: '',
     backupDate: '',
     location: '',
+    budget: '',
     specialRequirements: '',
     termsAgreed: false
   });
@@ -69,6 +71,7 @@ export const BookingForm: React.FC = () => {
     if (!formData.service) errs.service = 'Please select a service';
     if (!formData.shootDate) errs.shootDate = 'Preferred shoot date is required';
     if (!formData.location.trim()) errs.location = 'Location or venue is required';
+    if (!(Number(formData.budget) > 0)) errs.budget = 'Please enter the budget you are working with';
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -105,6 +108,7 @@ export const BookingForm: React.FC = () => {
         backupDate: formData.backupDate,
         location: formData.location,
         specialRequirements: formData.specialRequirements,
+        budget: Number(formData.budget),
         totalPrice: startingPrice,
         depositAmount
       });
@@ -173,7 +177,9 @@ export const BookingForm: React.FC = () => {
       {/* Header Bar */}
       <header className="max-w-3xl w-full mx-auto flex items-center justify-between py-4 border-b border-outline relative z-10">
         <div>
-          <img src={vividelLogo} alt="Vividel Inc." className="h-8 w-auto" />
+          <Link to="/" aria-label="Back to the Vividel homepage">
+            <img src={vividelLogo} alt="Vividel Inc." className="h-8 w-auto" />
+          </Link>
           <p className="mt-1 text-[10px] text-primary uppercase tracking-widest font-semibold">
             Commercial & Event Photography
           </p>

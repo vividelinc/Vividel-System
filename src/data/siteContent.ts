@@ -1,6 +1,8 @@
-// The public site sends leads here first; the owner shares the /book link
-// directly with a client only after a positive discovery call.
+// Two ways in: a discovery call for clients still scoping their project,
+// or the direct booking form for clients who already know what they need.
 export const DISCOVERY_CALL_URL = 'https://cal.com/vividel-inc/30min?overlayCalendar=true';
+
+export const BOOKING_PATH = '/book';
 
 export const CONTACT_EMAIL = 'vividelinc@gmail.com';
 export const CONTACT_PHONE_DISPLAY = '+233 50 412 4077';
@@ -21,26 +23,37 @@ export const socialLinks: SocialLink[] = [
   }
 ];
 
-// Rendered as plain wordmark text by default; `logo` is only set for the
-// handful of clients whose actual logo file was supplied to the project.
-export type TrustedClient = {
-  name: string;
-  logo?: string;
-};
-
-export const trustedClients: TrustedClient[] = [
-  { name: 'World Bank Ghana' },
-  { name: 'Ministry of Education, Ghana' },
-  { name: "Attorney General's Office, Kumasi" },
-  { name: 'Bolt Ghana', logo: '/logos/bolt.svg' },
-  { name: 'OFI (Olam Food Ingredients)' },
-  { name: 'OCP (Olam Cocoa Processing)' },
-  { name: 'Chamber of Agribusiness Ghana', logo: '/logos/chamber-of-agribusiness.jpg' },
-  { name: 'Lancaster Kumasi City' },
-  { name: 'Cedar Restaurants' },
-  { name: 'The Joint Foods' },
-  { name: 'Ridge Tennis Club' },
-  { name: 'Dag Heward-Mills Ministries', logo: '/logos/dhm-ministries.png' }
+export const trustedClients: string[] = [
+  'Totoe Legal',
+  "Attorney General's Office, Kumasi",
+  'OFI (Olam Food Ingredients)',
+  'OCP (Olam Cocoa Processing)',
+  'Ministry of Education',
+  'World Bank Ghana',
+  'Lancaster Kumasi City',
+  'Dymns Hotel',
+  'IYES',
+  'Compassion Ghana',
+  'Salvation for the Nations',
+  'Overexports',
+  'Ampomah Tourist Hotel',
+  'NK Apartments',
+  'Orion Healthcare',
+  'Casa Restaurant',
+  'Cedar Restaurant',
+  'Mukyia Delight',
+  'The Joint Foods',
+  'CFAN',
+  'Chamber of Agribusiness Ghana',
+  'NUGS KNUST',
+  'Opoku Sekyere Family',
+  'DHMM',
+  'The Crush Restaurant',
+  'Ridge Tennis Club',
+  'Bolt Ghana',
+  'AtlasGeo',
+  'Ghana Airports Company',
+  'Veterinary Council of Ghana'
 ];
 
 export type ServiceItem = {
@@ -54,19 +67,19 @@ export const services: ServiceItem[] = [
   {
     name: 'Corporate Events',
     description: 'Full coverage for conferences, summits, launches, and corporate gatherings.',
-    price: '$1,600+',
+    price: 'GHS 18,000+',
     detail: 'Includes a pre-event planning call, on-site coverage, and a same-week edited gallery.'
   },
   {
     name: 'Brand & Product Photography',
     description: 'Studio and on-location sessions for founders, teams, and product lines that need a consistent visual identity.',
-    price: '$650+',
+    price: 'GHS 7,000+',
     detail: 'Includes creative direction, styling, and a retouched, platform-ready image set.'
   },
   {
     name: 'Night Life, Parties & Dinners',
     description: 'Candid, atmosphere-first coverage for private dinners, parties, and nightlife events.',
-    price: '$900+',
+    price: 'GHS 10,000+',
     detail: 'Includes on-site coverage through the night and a fast-turnaround highlight gallery.'
   }
 ];
@@ -80,17 +93,17 @@ export const faqs: FaqItem[] = [
   {
     question: 'How far in advance should we book?',
     answer:
-      "For corporate events and large productions, 2–4 weeks out is ideal so we can lock your date and plan logistics. Brand and product shoots can often be booked with less notice — tell us your timeline on the discovery call and we'll let you know what's realistic."
+      "For corporate events and large productions, 2–4 weeks out is ideal so we can lock your date and plan logistics. Brand and product shoots can often be booked with less notice — tell us your timeline when you book or on a discovery call and we'll let you know what's realistic."
   },
   {
     question: 'Do you travel outside Accra or Ghana for shoots?',
     answer:
-      "Yes. We're based in Ghana and work with clients across the country, and take on select international projects. Travel and logistics are scoped as part of your discovery call."
+      "Yes. We're based in Ghana, work with clients across the country, and are available for international bookings. Travel and logistics are scoped with you before the shoot."
   },
   {
     question: 'What exactly is included in the starting price?',
     answer:
-      'Every package covers on-site coverage, professional editing, and a delivered gallery. Exact deliverables — turnaround time, number of edited images, and usage rights — depend on the scope of your project, so we confirm the full breakdown on your discovery call before you book.'
+      'Every package covers on-site coverage, professional editing, and a delivered gallery. Exact deliverables — turnaround time, number of edited images, and usage rights — depend on the scope of your project, so we confirm the full breakdown with you before the contract is signed.'
   },
   {
     question: 'How long until we receive the final photos?',

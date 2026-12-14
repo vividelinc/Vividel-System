@@ -1,28 +1,47 @@
 @import "tailwindcss";
 
 @theme {
+  /* Palette: ocean blues/teals + orange/rust (from the brand moodboards).
+     Contrast: white on primary 7.2:1, navy on accent 4.8:1, navy on
+     turquoise 6.9:1, navy on aqua-light 9.8:1, rust on white 6.9:1. */
+  --color-navy: #09314a;
+  --color-ocean: #015f7b;
+  --color-teal: #009fab;
+  --color-turquoise: #01cfc5;
+  --color-aqua: #03e5da;
+  --color-aqua-light: #7fede2;
+  --color-rust: #9e3901;
+  --color-flame: #f64800;
+  --color-tangerine: #ff6e1d;
+
   --color-brand-gold: #c9a266;
-  --color-brand-turquoise: #2dd4bf;
+  --color-brand-turquoise: #01cfc5;
 
-  --color-primary: #14b8a6;
-  --color-primary-strong: #0d9488;
-  --color-primary-soft: #ccfbf1;
-  --color-primary-foreground: #04211d;
+  --color-primary: #015f7b;
+  --color-primary-strong: #09314a;
+  --color-primary-soft: #dcf7f4;
+  --color-primary-foreground: #ffffff;
 
-  --color-secondary: #c9a266;
-  --color-secondary-strong: #a9803f;
-  --color-secondary-soft: #f5ebd7;
-  --color-secondary-foreground: #1d160d;
+  --color-secondary: #9e3901;
+  --color-secondary-strong: #7a2c00;
+  --color-secondary-soft: #fde8db;
+  --color-secondary-foreground: #ffffff;
+
+  /* Main call to action (Book now): tangerine fill, navy text */
+  --color-accent: #ff6e1d;
+  --color-accent-strong: #ff8c4a; /* hover: lighter so navy text stays readable */
+  --color-accent-soft: #ffe6d6;
+  --color-accent-foreground: #09314a;
 
   --color-background: #ffffff;
   --color-surface-1: #ffffff;
-  --color-surface-2: #f6f7f7;
-  --color-surface-3: #ececee;
-  --color-surface-4: #dcdde0;
+  --color-surface-2: #effbf9;
+  --color-surface-3: #dff5f2;
+  --color-surface-4: #c9ece7;
 
-  --color-on-surface: #16181d;
+  --color-on-surface: #0b1f2c;
   --color-on-surface-variant: #565a63;
-  --color-outline: rgba(22, 24, 29, 0.12);
+  --color-outline: rgba(9, 49, 74, 0.12);
 
   --shadow-1: 0 1px 2px rgba(26, 29, 35, 0.08), 0 1px 3px rgba(26, 29, 35, 0.04);
   --shadow-2: 0 3px 8px rgba(26, 29, 35, 0.1), 0 2px 6px rgba(26, 29, 35, 0.06);
@@ -32,7 +51,7 @@
 }
 
 :root {
-  color: #16181d;
+  color: #0b1f2c;
   background-color: #ffffff;
   font-family: Inter, 'Segoe UI', system-ui, sans-serif;
   line-height: 1.5;
@@ -133,6 +152,6 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(20, 184, 166, 0.8);
+  background: rgba(1, 95, 123, 0.8);
 }
 

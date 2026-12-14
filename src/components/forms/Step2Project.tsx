@@ -2,7 +2,7 @@ import React from 'react';
 import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
 import { PhotographyService } from '../../types';
-import { Camera, Calendar, MapPin, FileText } from 'lucide-react';
+import { Camera, Calendar, MapPin, FileText, Wallet } from 'lucide-react';
 
 interface Step2Props {
   data: {
@@ -10,6 +10,7 @@ interface Step2Props {
     shootDate: string;
     backupDate: string;
     location: string;
+    budget: string;
     specialRequirements: string;
   };
   services: PhotographyService[];
@@ -27,7 +28,7 @@ export const Step2Project: React.FC<Step2Props> = ({
     { value: '', label: '-- Select a Photography Service --' },
     ...services.map((s) => ({
       value: s.name,
-      label: `${s.name} (from $${s.startingPrice.toLocaleString()})`
+      label: `${s.name} (from GHS ${s.startingPrice.toLocaleString()})`
     }))
   ];
 
@@ -36,7 +37,7 @@ export const Step2Project: React.FC<Step2Props> = ({
       <div className="border-b border-outline pb-4">
         <h2 className="text-xl font-bold text-on-surface">Step 2: Project Details</h2>
         <p className="text-sm text-on-surface/60 mt-1">
-          Tell us about the shoot details you agreed upon during your call.
+          Tell us what you'd like to book: the service, date, location and your budget.
         </p>
       </div>
 
@@ -75,6 +76,26 @@ export const Step2Project: React.FC<Step2Props> = ({
         error={errors.location}
         icon={<MapPin className="w-4 h-4" />}
       />
+
+      <div className="space-y-1.5">
+        <Input
+          label="Your Budget (GHS)"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          step={100}
+          placeholder="e.g. 10000"
+          value={data.budget}
+          onChange={(e) => onChange('budget', e.target.value)}
+          error={errors.budget}
+          icon={<Wallet className="w-4 h-4" />}
+        />
+        {!errors.budget && (
+          <p className="text-xs text-on-surface-variant">
+            Roughly what you're working with. It helps us suggest the right coverage; it isn't a quote.
+          </p>
+        )}
+      </div>
 
       <div className="space-y-1.5">
         <label className="block text-xs font-semibold uppercase tracking-wider text-on-surface/70">

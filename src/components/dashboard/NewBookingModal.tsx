@@ -124,7 +124,7 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({
 
         <Select
           label="Service"
-          options={services.map((s) => ({ value: s.name, label: `${s.name} ($${s.startingPrice})` }))}
+          options={services.map((s) => ({ value: s.name, label: `${s.name} (GHS ${s.startingPrice.toLocaleString()})` }))}
           value={service}
           onChange={(e) => handleServiceChange(e.target.value)}
         />
@@ -154,13 +154,13 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Input
-            label="Total Price ($ USD)"
+            label="Total Price (GHS)"
             type="number"
             value={totalPrice}
             onChange={(e) => setTotalPrice(Number(e.target.value))}
           />
           <Input
-            label="Deposit Amount ($ USD)"
+            label="Deposit Amount (GHS)"
             type="number"
             value={depositAmount}
             onChange={(e) => setDepositAmount(Number(e.target.value))}

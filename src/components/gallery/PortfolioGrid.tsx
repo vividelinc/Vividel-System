@@ -41,7 +41,7 @@ export function PortfolioGrid({ items, featured = false, onSelect }: PortfolioGr
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                 <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-primary-soft">
-                  {item.category}
+                  {item.category} · {item.subcategory}
                 </p>
                 <h3 className="mt-2 text-xl font-semibold text-white">{item.title}</h3>
               </div>

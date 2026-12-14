@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Clock3, Facebook, Instagram, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
+import { BookingOptions } from '../components/BookingOptions';
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, CONTACT_WHATSAPP_URL, socialLinks } from '../data/siteContent';
 import { setPageMeta } from '../lib/pageMeta';
 
@@ -27,6 +28,15 @@ export default function ContactPage() {
       <div className="mb-10 max-w-2xl">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">Contact</p>
         <h1 className="mt-2 text-display text-on-surface">Get in touch about your next shoot.</h1>
+      </div>
+
+      <section className="mb-14">
+        <BookingOptions />
+      </section>
+
+      <div className="mb-6 max-w-2xl">
+        <h2 className="text-2xl font-semibold text-on-surface">Just have a question?</h2>
+        <p className="mt-2 text-sm leading-6 text-on-surface-variant">Send us a message or reach us directly.</p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">

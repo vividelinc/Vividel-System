@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatGHS } from '../../lib/currency';
 import { Header } from '../../components/dashboard/Header';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -96,7 +97,7 @@ export const Clients: React.FC = () => {
                   <div className="bg-surface-2 p-2.5 rounded-lg border border-outline">
                     <span className="text-on-surface-variant text-[10px] block">Lifetime Value</span>
                     <span className="font-bold text-primary text-sm">
-                      ${(client.totalSpend || 0).toLocaleString()}
+                      {formatGHS(client.totalSpend)}
                     </span>
                   </div>
                 </div>
@@ -142,7 +143,7 @@ export const Clients: React.FC = () => {
               <div className="text-right">
                 <span className="text-xs text-on-surface-variant block">Total Spend</span>
                 <span className="text-xl font-bold font-serif text-primary">
-                  ${(selectedClient.totalSpend || 0).toLocaleString()}
+                  {formatGHS(selectedClient.totalSpend)}
                 </span>
               </div>
             </div>
@@ -167,7 +168,7 @@ export const Clients: React.FC = () => {
                         <p className="text-[11px] text-on-surface-variant">{b.shootDate}</p>
                       </div>
                       <div className="text-right">
-                        <span className="font-bold text-primary">${b.totalPrice}</span>
+                        <span className="font-bold text-primary">{formatGHS(b.totalPrice)}</span>
                         <p className="text-[10px] capitalize text-on-surface-variant/70">{b.status.replace(/_/g, ' ')}</p>
                       </div>
                     </div>

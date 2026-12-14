@@ -42,7 +42,7 @@ export function Lightbox({ item, items, onClose, onSelect }: LightboxProps) {
   return (
     <Modal isOpen={Boolean(item)} onClose={onClose} title={item.title} maxWidth="6xl">
       <div className="space-y-4">
-        <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-primary">{item.category}</p>
+        <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-primary">{item.category} · {item.subcategory}</p>
 
         <div className="relative flex items-center justify-center overflow-hidden rounded-[1.5rem] bg-surface-2">
           <img src={item.image} alt={item.alt} className="max-h-[75vh] w-full object-contain" />

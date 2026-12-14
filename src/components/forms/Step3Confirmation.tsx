@@ -1,7 +1,8 @@
 import React from 'react';
 import { Button } from '../ui/Button';
 import { PhotographyService } from '../../types';
-import { CheckCircle2, ShieldCheck, Calendar, MapPin, User, Mail, Phone, Camera } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Calendar, MapPin, User, Mail, Phone, Camera, Wallet } from 'lucide-react';
+import { formatGHS } from '../../lib/currency';
 
 interface Step3Props {
   data: {
@@ -12,6 +13,7 @@ interface Step3Props {
     shootDate: string;
     backupDate: string;
     location: string;
+    budget: string;
     specialRequirements: string;
     termsAgreed: boolean;
   };
@@ -63,7 +65,7 @@ export const Step3Confirmation: React.FC<Step3Props> = ({
               <Camera className="w-3.5 h-3.5 text-primary" /> {data.service}
               {selectedServiceObj && (
                 <span className="text-primary text-xs font-semibold">
-                  (From ${selectedServiceObj.startingPrice.toLocaleString()})
+                  (From GHS {selectedServiceObj.startingPrice.toLocaleString()})
                 </span>
               )}
             </span>
@@ -77,7 +79,14 @@ export const Step3Confirmation: React.FC<Step3Props> = ({
             </span>
           </div>
 
-          <div className="md:col-span-2">
+          <div>
+            <span className="text-on-surface/50 block text-xs uppercase font-semibold">Budget</span>
+            <span className="text-on-surface font-medium flex items-center gap-1.5 mt-0.5">
+              <Wallet className="w-3.5 h-3.5 text-primary" /> {formatGHS(Number(data.budget))}
+            </span>
+          </div>
+
+          <div>
             <span className="text-on-surface/50 block text-xs uppercase font-semibold">Location</span>
             <span className="text-on-surface font-medium flex items-center gap-1.5 mt-0.5">
               <MapPin className="w-3.5 h-3.5 text-primary" /> {data.location}

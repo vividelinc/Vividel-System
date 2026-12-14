@@ -20,7 +20,7 @@ export const Settings: React.FC = () => {
     bankName: 'Ecobank Ghana',
     accountNumber: '1441000123456',
     contractEmailTemplate: 'Hello {clientName},\n\nYour shoot contract for {service} on {shootDate} is ready for review and e-signature.\n\nPlease review and sign using the link below:\n{contractUrl}\n\nWarm regards,\nJames Akabo Jnr\nVividel Inc.',
-    paymentEmailTemplate: 'Hello {clientName},\n\nYour deposit of ${depositAmount} for {service} on {shootDate} is pending.\n\nPayment Details:\n- Mobile Money: {momoNumber} ({momoName})\n- Bank Transfer: {bankName} - Acc #{accountNumber}\n\nDeadline: {depositDeadline}\n\nWarm regards,\nVividel Inc.'
+    paymentEmailTemplate: 'Hello {clientName},\n\nYour deposit of GHS {depositAmount} for {service} on {shootDate} is pending.\n\nPayment Details:\n- Mobile Money: {momoNumber} ({momoName})\n- Bank Transfer: {bankName} - Acc #{accountNumber}\n\nDeadline: {depositDeadline}\n\nWarm regards,\nVividel Inc.'
   });
 
   const [isSaving, setIsSaving] = useState(false);

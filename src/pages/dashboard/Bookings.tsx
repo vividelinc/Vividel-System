@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatGHS } from '../../lib/currency';
 import { useNavigate } from 'react-router-dom';
 import { Header } from '../../components/dashboard/Header';
 import { Card } from '../../components/ui/Card';
@@ -122,12 +123,12 @@ export const Bookings: React.FC = () => {
                               {b.shootDate ? new Date(b.shootDate).toLocaleDateString() : 'Date TBD'}
                             </span>
                             <span className="font-bold text-primary">
-                              ${b.totalPrice?.toLocaleString()}
+                              {formatGHS(b.totalPrice)}
                             </span>
                           </div>
 
                           <div className="flex items-center justify-between text-[11px] text-on-surface-variant/70 pt-1">
-                            <span>Deposit: ${b.depositAmount}</span>
+                            <span>Deposit: {formatGHS(b.depositAmount)}</span>
                             <span className="capitalize">{b.location || 'Accra'}</span>
                           </div>
                         </div>

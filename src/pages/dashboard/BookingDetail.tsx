@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { formatGHS } from '../../lib/currency';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Header } from '../../components/dashboard/Header';
 import { Card } from '../../components/ui/Card';
@@ -286,7 +287,7 @@ export const BookingDetail: React.FC = () => {
                   <CreditCard className="w-5 h-5 text-primary" /> Financials & Payment Tracking
                 </h3>
                 <span className="text-sm font-bold text-primary">
-                  Total: ${booking.totalPrice?.toLocaleString()} USD
+                  Total: {formatGHS(booking.totalPrice)}
                 </span>
               </div>
 
@@ -294,7 +295,7 @@ export const BookingDetail: React.FC = () => {
                 <div className="bg-surface-2 p-3.5 rounded-xl border border-outline space-y-1">
                   <span className="text-on-surface-variant block">Deposit Amount (50%)</span>
                   <span className="font-bold text-on-surface text-base">
-                    ${booking.depositAmount?.toLocaleString()}
+                    {formatGHS(booking.depositAmount)}
                   </span>
                 </div>
 
@@ -308,7 +309,7 @@ export const BookingDetail: React.FC = () => {
                 <div className="bg-surface-2 p-3.5 rounded-xl border border-outline space-y-1">
                   <span className="text-on-surface-variant block">Balance Due On Delivery</span>
                   <span className="font-bold text-primary text-base">
-                    ${(booking.totalPrice - booking.depositAmount)?.toLocaleString()}
+                    {formatGHS(booking.totalPrice - booking.depositAmount)}
                   </span>
                 </div>
               </div>
@@ -351,6 +352,13 @@ export const BookingDetail: React.FC = () => {
                   <span className="text-on-surface-variant block font-semibold uppercase">Backup Date</span>
                   <p className="text-on-surface mt-1 font-medium">
                     {booking.backupDate || 'None specified'}
+                  </p>
+                </div>
+
+                <div>
+                  <span className="text-on-surface-variant block font-semibold uppercase">Client Budget</span>
+                  <p className="text-on-surface mt-1 font-medium">
+                    {booking.budget ? formatGHS(booking.budget) : 'Not given'}
                   </p>
                 </div>
 

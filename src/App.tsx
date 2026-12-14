@@ -13,6 +13,7 @@ import { Services } from './pages/dashboard/Services';
 import { Settings } from './pages/dashboard/Settings';
 import Home from './pages/Home';
 import PortfolioPage from './pages/Portfolio';
+import PortfolioGalleryPage from './pages/PortfolioGalleryPage';
 import ServicesPage from './pages/Services';
 import AboutPage from './pages/About';
 import TestimonialsPage from './pages/Testimonials';
@@ -27,6 +28,7 @@ export default function App() {
           <Route element={<PublicLayout />}>
             <Route index element={<Home />} />
             <Route path="portfolio" element={<PortfolioPage />} />
+            <Route path="portfolio/:category/:sub" element={<PortfolioGalleryPage />} />
             <Route path="services" element={<ServicesPage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="testimonials" element={<TestimonialsPage />} />

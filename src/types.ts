@@ -34,6 +34,8 @@ export interface Booking {
   backupDate?: string;
   location: string;
   specialRequirements?: string;
+  /** Client's stated budget in GHS, from the booking form. */
+  budget?: number;
   totalPrice: number;
   depositAmount: number;
   depositDeadline?: string;
